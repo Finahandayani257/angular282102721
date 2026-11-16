@@ -1,0 +1,10 @@
+/* Submenu yang sedang aktif (Dashboard v1 / v2 / v3): putih seperti di slide */
+.nav-treeview > .nav-item > .nav-link.active {
+  background-color: #f8f9fa !important;
+  color: #212529 !important;
+}
+
+.nav-treeview > .nav-item > .nav-link.active .nav-icon,
+.nav-treeview > .nav-item > .nav-link.active p {
+  color: #212529 !important;
+}
