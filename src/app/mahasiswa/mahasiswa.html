@@ -1,1 +1,128 @@
-<p>mahasiswa works!</p>
+<div class="app-wrapper">
+  <app-header></app-header>
+  <app-sidebar moduleName="mahasiswa"></app-sidebar>
+  <main class="app-main" id="main" tabindex="-1">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+      <!--begin::Container-->
+      <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+          <div class="col-sm-6">
+            <h1 class="mb-0 fs-3">Mahasiswa</h1>
+          </div>
+          <div class="col-sm-6">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb float-sm-end">
+                <li class="breadcrumb-item">
+                  <a href="#">Home</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Mahasiswa</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <!--end::Row-->
+      </div>
+      <!--end::Container-->
+    </div>
+    <!--end::App Content Header-->
+    <!--begin::App Content-->
+    <div class="app-content">
+      <!--begin::Container-->
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <button id="tambahButton" class="btn btn-primary mb-2" data-bs-toggle="modal" data-bs-target="#tambahModal">
+              <i class="bi bi-plus-lg"></i> Tambah
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <div class="card card-primary card-outline mahasiswa-datatable-card">
+              <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <h3 class="card-title mb-0">Data Mahasiswa</h3>
+                <div class="input-group input-group-sm" style="max-width: 260px;">
+                  <span class="input-group-text"><i class="bi bi-search"></i></span>
+                  <input type="search" class="form-control" placeholder="Cari mahasiswa..."
+                         aria-label="Cari mahasiswa" (input)="cari($any($event.target).value)">
+                </div>
+              </div>
+              <div class="card-body p-0">
+                <div id="tabulator-mahasiswa"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--end::Container-->
+    </div>
+    <!--end::App Content-->
+  </main>
+  <app-footer></app-footer>
+
+<!-- Modal Tambah Mahasiswa: id input harus sama dengan yang dibaca postRecord() di mahasiswa.ts -->
+<div class="modal fade" id="tambahModal" tabindex="-1" aria-labelledby="tambahModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="tambahModalLabel">Tambah Mahasiswa</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="nimText" class="form-label">NIM</label>
+          <input type="text" class="form-control" id="nimText">
+        </div>
+        <div class="mb-3">
+          <label for="namaText" class="form-label">Nama</label>
+          <input type="text" class="form-control" id="namaText">
+        </div>
+        <div class="mb-3">
+          <label for="jenisKelaminSelect" class="form-label">Jenis Kelamin</label>
+          <select class="form-select" id="jenisKelaminSelect">
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="tempatLahirText" class="form-label">Tempat Lahir</label>
+          <input type="text" class="form-control" id="tempatLahirText">
+        </div>
+        <div class="mb-3">
+          <label for="tanggalLahirText" class="form-label">Tanggal Lahir</label>
+          <input type="date" class="form-control" id="tanggalLahirText">
+        </div>
+        <div class="mb-3">
+          <label for="jpSelect" class="form-label">JP</label>
+          <select class="form-select" id="jpSelect">
+            <option value="Pagi">Pagi</option>
+            <option value="Malam">Malam</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="alamatText" class="form-label">Alamat</label>
+          <textarea class="form-control" id="alamatText" rows="2"></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="statusNikahSelect" class="form-label">Status</label>
+          <select class="form-select" id="statusNikahSelect">
+            <option value="Belum Menikah">Belum Menikah</option>
+            <option value="Menikah">Menikah</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="tahunMasukText" class="form-label">Tahun Masuk</label>
+          <input type="number" class="form-control" id="tahunMasukText" placeholder="2024">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary" (click)="postRecord()">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

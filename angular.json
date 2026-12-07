@@ -30,9 +30,7 @@
             ],
             "scripts": [
               "public/js/adminlte.js"
-
             ]
-            
           },
           "configurations": {
             "production": {
